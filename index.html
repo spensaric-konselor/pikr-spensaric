@@ -1,0 +1,2004 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIK-R SPENSARIC | Sahabat Konselor Sebaya - SMPN 1 Lubuk Linggau</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0D9488',
+              tealLight: '#CCFBF1',
+              blue: '#0284C7',
+              blueLight: '#E0F2FE',
+              amber: '#F59E0B',
+              coral: '#FB7185',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar ramah remaja */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0D9488;
+    }
+
+    /* Animasi lembut */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Pola latar belakang halus */
+    .hero-pattern {
+      background-color: #f0fdfa;
+      background-image: radial-gradient(#0d9488 0.65px, transparent 0.65px), radial-gradient(#0284c7 0.65px, #f0fdfa 0.65px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION / MESSAGE BOX (Pengganti alert() yang aman)         -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER & NAVIGASI UTAMA                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-teal-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Pojok Kiri Atas: Logo Sekolah (Bisa Diedit Guru BK) & Logo PIK-R -->
+        <div class="flex items-center gap-3">
+          <div class="relative group flex items-center gap-2">
+            <!-- Container Logo Sekolah -->
+            <div id="schoolLogoWrapper" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-50 to-teal-50 border-2 border-teal-200 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+              <!-- Default SVG Logo Sekolah SMPN 1 Lubuk Linggau -->
+              <img id="schoolLogoImg" src="" alt="Logo SMPN 1 Lubuk Linggau" class="hidden w-full h-full object-contain p-1" />
+              <svg id="schoolLogoDefaultSvg" class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 6L54 15V31C54 45.5 44.5 55.8 32 60C19.5 55.8 10 45.5 10 31V15L32 6Z" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+                <path d="M32 10L50 17.5V31C50 43.2 42.2 52 32 55.8C21.8 52 14 43.2 14 31V17.5L32 10Z" fill="#E0F2FE"/>
+                <path d="M21 26L32 21L43 26L32 31L21 26Z" fill="#0D9488"/>
+                <path d="M24 29V36C24 38.5 27.5 40.5 32 40.5C36.5 40.5 40 38.5 40 36V29" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="32" cy="46" r="3" fill="#F59E0B"/>
+              </svg>
+            </div>
+
+            <!-- Badge Mini PIK-R -->
+            <div class="hidden sm:flex w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white flex-col items-center justify-center shadow-sm shrink-0" title="PIK-R SPENSARIC">
+              <i class="fa-solid fa-hands-holding-child text-sm"></i>
+              <span class="text-[8px] font-extrabold tracking-tighter mt-0.5">PIK-R</span>
+            </div>
+
+            <!-- Tombol Cepat Edit Logo (Hanya muncul saat Guru BK Login) -->
+            <button id="quickEditLogoBtn" onclick="openGuruBkLogoTab()" class="hidden absolute -bottom-1 -right-1 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md transition items-center gap-1" title="Edit Logo Sekolah">
+              <i class="fa-solid fa-pen"></i> Edit
+            </button>
+          </div>
+
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">PIK-R SPENSARIC</span>
+              <span class="bg-teal-100 text-teal-800 text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">SMPN 1 Lubuk Linggau</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-sky-700 flex items-center gap-1">
+              <i class="fa-solid fa-heart text-rose-500 text-xs"></i> Sahabat Konselor Sebaya
+            </p>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold text-slate-600">
+          <a href="#beranda" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Beranda</a>
+          <a href="#tentang" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Tentang BK & PIK-R</a>
+          <a href="#topik" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Topik Konseling</a>
+          <a href="#tim" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Tim Pendamping</a>
+          <a href="#konseling-online" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Live Chat & WA</a>
+          <a href="#janji-temu" class="px-3 py-2 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition">Buat Janji</a>
+        </nav>
+
+        <!-- Tombol Login Role & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Status User Login (Jika Sudah Login) -->
+          <div id="loggedInBadge" class="hidden items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-2xl">
+            <div class="text-right">
+              <p id="loggedInName" class="text-xs font-bold text-slate-800 leading-none">User</p>
+              <p id="loggedInRoleText" class="text-[10px] font-semibold text-teal-600 mt-0.5">Role</p>
+            </div>
+            <button onclick="scrollToWorkspace()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-xl transition">
+              Dashboard
+            </button>
+            <button onclick="logoutRole()" class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg transition" title="Keluar Akun">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+
+          <!-- Tombol Masuk 3 Peran -->
+          <button id="openLoginModalBtn" onclick="openLoginModal()" class="bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-md shadow-teal-500/20 flex items-center gap-2 transition transform active:scale-95">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Masuk (3 Peran)</span>
+          </button>
+
+          <!-- Hamburger Mobile -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition" aria-label="Menu Navigasi">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Beranda</a>
+      <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Tentang BK & PIK-R</a>
+      <a href="#topik" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Topik Konseling</a>
+      <a href="#tim" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Tim Pendamping</a>
+      <a href="#konseling-online" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Live Chat & WhatsApp</a>
+      <a href="#janji-temu" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700">Buat Janji Tatap Muka</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 1: WORKSPACE KHUSUS SESUAI LOGIN (SISWA / PIK-R / GURU BK)     -->
+  <!-- Muncul otomatis di bagian atas saat pengguna login ke salah satu peran -->
+  <!-- ===================================================================== -->
+  <section id="roleWorkspaceSection" class="hidden bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white py-8 border-b-4 border-teal-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header Workspace -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-700">
+        <div>
+          <span id="workspaceRoleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 mb-2">
+            <i class="fa-solid fa-circle-check"></i> Mode Aktif
+          </span>
+          <h2 id="workspaceTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-white">Dashboard Pengguna</h2>
+          <p id="workspaceSubtitle" class="text-slate-300 text-sm mt-1">Kelola layanan konseling sahabat sebaya SMPN 1 Lubuk Linggau.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openLoginModal()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-repeat"></i> Ganti Peran Login
+          </button>
+          <button onclick="logoutRole()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-power-off"></i> Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTEN WORKSPACE 1: SISWA -->
+      <div id="workspaceSiswa" class="hidden pt-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Mood Tracker Harian Siswa -->
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6">
+            <h3 class="font-display font-bold text-lg text-teal-300 flex items-center gap-2">
+              <i class="fa-solid fa-face-smile-beam"></i> Jurnal Perasaan Hari Ini
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Bagaimana perasaanmu di sekolah hari ini? Klik emotikon di bawah:</p>
+            <div class="grid grid-cols-4 gap-2 my-4">
+              <button onclick="saveStudentMood('Senang & Semangat', '😄')" class="p-3 rounded-2xl bg-slate-700/70 hover:bg-teal-600/40 border border-slate-600 hover:border-teal-400 flex flex-col items-center gap-1 transition">
+                <span class="text-2xl">😄</span>
+                <span class="text-[11px] font-semibold">Senang</span>
+              </button>
+              <button onclick="saveStudentMood('Tenang / Biasa Saja', '🙂')" class="p-3 rounded-2xl bg-slate-700/70 hover:bg-sky-600/40 border border-slate-600 hover:border-sky-400 flex flex-col items-center gap-1 transition">
+                <span class="text-2xl">🙂</span>
+                <span class="text-[11px] font-semibold">Tenang</span>
+              </button>
+              <button onclick="saveStudentMood('Cemas / Bingung', '😟')" class="p-3 rounded-2xl bg-slate-700/70 hover:bg-amber-600/40 border border-slate-600 hover:border-amber-400 flex flex-col items-center gap-1 transition">
+                <span class="text-2xl">😟</span>
+                <span class="text-[11px] font-semibold">Cemas</span>
+              </button>
+              <button onclick="saveStudentMood('Sedih / Lelah', '😢')" class="p-3 rounded-2xl bg-slate-700/70 hover:bg-rose-600/40 border border-slate-600 hover:border-rose-400 flex flex-col items-center gap-1 transition">
+                <span class="text-2xl">😢</span>
+                <span class="text-[11px] font-semibold">Sedih</span>
+              </button>
+            </div>
+            <div id="moodFeedbackBox" class="bg-slate-900/80 rounded-2xl p-3.5 text-xs text-slate-300 border border-slate-700/80">
+              Pilih suasana hatimu untuk mendapatkan pesan penyemangat dari Sahabat Konselor Sebaya!
+            </div>
+          </div>
+
+          <!-- Status Janji Temu Siswa -->
+          <div class="lg:col-span-2 bg-slate-800/90 border border-slate-700 rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-lg text-sky-300 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-check"></i> Status Janji Tatap Muka Saya
+              </h3>
+              <a href="#janji-temu" class="text-xs bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-1.5 rounded-xl transition">+ Buat Janji Baru</a>
+            </div>
+            <div id="siswaAppointmentsList" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN WORKSPACE 2: PENGURUS PIK-R (KONSELOR SEBAYA) -->
+      <div id="workspacePikr" class="hidden pt-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Kotak Masuk Live Chat Siswa untuk Dibalas Pengurus PIK-R -->
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-lg text-teal-300 flex items-center gap-2">
+                <i class="fa-solid fa-comments"></i> Ruang Balas Live Chat Siswa
+              </h3>
+              <span class="text-xs bg-teal-500/20 text-teal-300 px-2.5 py-1 rounded-full font-semibold">Konselor Sebaya</span>
+            </div>
+            <div id="pikrChatMonitor" class="bg-slate-900 rounded-2xl p-4 h-64 overflow-y-auto space-y-3 border border-slate-700 mb-3">
+              <!-- Pesan live chat -->
+            </div>
+            <form onsubmit="sendCounselorReply(event, 'Pengurus PIK-R')" class="flex gap-2">
+              <input type="text" id="pikrReplyInput" placeholder="Tulis balasan empatik sebagai Konselor Sebaya PIK-R..." class="flex-1 bg-slate-900 border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400" required />
+              <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-paper-plane"></i> Balas
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Permintaan Janji Temu & Catatan Sebaya -->
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6">
+            <h3 class="font-display font-bold text-lg text-amber-300 flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-clipboard-list"></i> Antrean Janji Tatap Muka (Pojok PIK-R)
+            </h3>
+            <div id="pikrAppointmentsList" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTEN WORKSPACE 3: PENDAMPING GURU BK (ADMIN + EDIT LOGO & MENU WA) -->
+      <div id="workspaceGuruBk" class="hidden pt-6 space-y-6">
+        <!-- Tab Navigasi Khusus Guru BK -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-700 pb-4">
+          <button onclick="switchGuruTab('tabLogoWa')" id="btnTabLogoWa" class="guru-tab-btn bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+            <i class="fa-solid fa-sliders"></i> Edit Logo Sekolah & Menu WhatsApp
+          </button>
+          <button onclick="switchGuruTab('tabMonitoring')" id="btnTabMonitoring" class="guru-tab-btn bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+            <i class="fa-solid fa-inbox"></i> Pantau Chat & Konfirmasi Janji Temu
+          </button>
+          <button onclick="switchGuruTab('tabSecurity')" id="btnTabSecurity" class="guru-tab-btn bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+            <i class="fa-solid fa-key"></i> Pengaturan Sandi Login
+          </button>
+        </div>
+
+        <!-- SUB-TAB 1: EDIT LOGO SEKOLAH & MENU WHATSAPP -->
+        <div id="tabLogoWa" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kolom Kiri (5 cols): Editor Logo Sekolah Pojok Kiri Atas -->
+          <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center gap-2 text-amber-400">
+              <i class="fa-solid fa-image text-xl"></i>
+              <h3 class="font-display font-bold text-lg text-white">Edit Logo Sekolah (Pojok Kiri Atas)</h3>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Unggah file logo resmi SMP Negeri 1 Lubuk Linggau dari HP/Laptop Anda, atau masukkan tautan gambar. Perubahan langsung tampil di header website.
+            </p>
+
+            <!-- Preview Logo Saat Ini -->
+            <div class="flex items-center gap-4 bg-slate-900/90 p-4 rounded-2xl border border-slate-700">
+              <div id="adminLogoPreviewBox" class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center overflow-hidden p-1 shrink-0">
+                <span class="text-xs text-slate-500 font-bold text-center">Logo Aktif</span>
+              </div>
+              <div class="space-y-1">
+                <p class="text-xs font-bold text-teal-300">Status Tampilan Header</p>
+                <p class="text-[11px] text-slate-400">Tersimpan otomatis di penyimpanan browser.</p>
+                <button type="button" onclick="resetSchoolLogo()" class="text-xs text-rose-400 hover:text-rose-300 underline font-semibold">
+                  Kembalikan ke Logo Bawaan
+                </button>
+              </div>
+            </div>
+
+            <!-- Upload File Gambar -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Unggah File Gambar Logo (PNG/JPG/SVG)</label>
+              <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-500 file:text-slate-950 hover:file:bg-teal-400 cursor-pointer bg-slate-900 rounded-xl border border-slate-700 p-1.5" />
+            </div>
+
+            <!-- Atau Input URL Logo -->
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Atau Tempel URL Gambar Logo</label>
+              <div class="flex gap-2">
+                <input type="url" id="logoUrlInput" placeholder="https://contoh.com/logo-smpn1.png" class="flex-1 bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="saveLogoFromUrl()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition">
+                  Simpan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan (7 cols): Editor Menu WhatsApp Pengurus PIK-R & Guru BK -->
+          <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2 text-emerald-400">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <h3 class="font-display font-bold text-lg text-white">Kelola Menu & Nomor WhatsApp</h3>
+              </div>
+              <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-semibold">Format Nomor: 628xxx</span>
+            </div>
+            <p class="text-xs text-slate-300">
+              Tambah, ubah nomor WA, atau atur status online Guru BK & Pengurus PIK-R yang tampil di menu WhatsApp siswa.
+            </p>
+
+            <!-- Form Tambah Kontak WA Baru -->
+            <form onsubmit="addWaContact(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-900/90 p-3.5 rounded-2xl border border-slate-700">
+              <input type="text" id="newWaName" placeholder="Nama (mis. Ibu Sari, S.Pd)" class="sm:col-span-4 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" required />
+              <select id="newWaCategory" class="sm:col-span-3 bg-slate-800 border border-slate-600 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                <option value="Guru BK">Guru BK</option>
+                <option value="Pengurus PIK-R">Pengurus PIK-R</option>
+              </select>
+              <input type="text" id="newWaRole" placeholder="Jabatan (mis. Koordinator BK)" class="sm:col-span-5 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" required />
+              <input type="text" id="newWaPhone" placeholder="No. WA (6281234567890)" class="sm:col-span-5 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" required />
+              <input type="text" id="newWaSpecialty" placeholder="Fokus (mis. Akademik & Karir)" class="sm:col-span-4 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" required />
+              <button type="submit" class="sm:col-span-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1">
+                <i class="fa-solid fa-plus"></i> Tambah WA
+              </button>
+            </form>
+
+            <!-- Daftar Kontak WA yang Dapat Diedit Inline -->
+            <div id="adminWaList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MONITORING LIVE CHAT & JANJI TEMU OLEH GURU BK -->
+        <div id="tabMonitoring" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-lg text-sky-300">Supervisi & Balas Live Chat (Guru BK)</h3>
+              <button onclick="clearAllChats()" class="text-xs text-rose-400 hover:text-rose-300 underline">Bersihkan Riwayat Chat</button>
+            </div>
+            <div id="guruChatMonitor" class="bg-slate-900 rounded-2xl p-4 h-64 overflow-y-auto space-y-3 border border-slate-700 mb-3">
+              <!-- Diisi JS -->
+            </div>
+            <form onsubmit="sendCounselorReply(event, 'Guru BK SMPN 1')" class="flex gap-2">
+              <input type="text" id="guruReplyInput" placeholder="Tulis arahan/balasan sebagai Guru BK..." class="flex-1 bg-slate-900 border border-slate-600 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" required />
+              <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                Kirim
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6">
+            <h3 class="font-display font-bold text-lg text-amber-300 mb-3">Semua Jadwal Janji Tatap Muka</h3>
+            <div id="guruAppointmentsList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: PENGATURAN SANDI AKUN -->
+        <div id="tabSecurity" class="hidden bg-slate-800/90 border border-slate-700 rounded-3xl p-6 max-w-xl">
+          <h3 class="font-display font-bold text-lg text-white mb-2">Ubah Kata Sandi Login</h3>
+          <p class="text-xs text-slate-400 mb-4">Sesuaikan kata sandi akses dashboard Pengurus PIK-R dan Guru BK agar privasi konseling siswa tetap terjaga.</p>
+          <form onsubmit="updatePasswords(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Kata Sandi Pengurus PIK-R</label>
+              <input type="text" id="passPikrInput" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3.5 py-2 text-sm text-white" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Kata Sandi Pendamping Guru BK</label>
+              <input type="text" id="passGuruInput" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3.5 py-2 text-sm text-white" required />
+            </div>
+            <button type="submit" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition">
+              Simpan Perubahan Sandi
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 2: HERO SECTION (BERANDA)                                      -->
+  <!-- ===================================================================== -->
+  <section id="beranda" class="hero-pattern relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-teal-100">
+    <!-- Dekorasi Lingkaran Lembut -->
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-teal-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-sky-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Teks Sambutan Utama -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white border border-teal-200 shadow-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-teal-800">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>Karya Kreatif Anak PIK-R SPENSARIC • SMPN 1 Lubuk Linggau</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+            Sahabat Konselor Sebaya: <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-sky-600">Ruang Aman Bercerita</span> Tanpa Penghakiman
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Punya cerita tentang belajar, pertemanan, keluarga, atau masa depan remaja? Jangan dipendam sendiri! Kami dari <strong>PIK-R SPENSARIC</strong> bersama <strong>Guru BK SMP Negeri 1 Lubuk Linggau</strong> siap mendengarkan secara rahasia lewat Live Chat, WhatsApp, maupun tatap muka di sekolah.
+          </p>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#konseling-online" class="w-full sm:w-auto bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-bold px-6 py-4 rounded-2xl shadow-lg shadow-teal-600/25 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+              <i class="fa-solid fa-comments text-lg"></i>
+              <span>Mulai Live Chat Sekarang</span>
+            </a>
+            <a href="#janji-temu" class="w-full sm:w-auto bg-white hover:bg-sky-50 text-sky-800 border-2 border-sky-200 font-bold px-6 py-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 transition">
+              <i class="fa-solid fa-calendar-plus text-sky-600 text-lg"></i>
+              <span>Buat Janji Tatap Muka</span>
+            </a>
+          </div>
+
+          <!-- Jaminan Privasi -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+            <div class="bg-white/80 backdrop-blur-sm border border-teal-100 rounded-2xl p-3 text-center">
+              <i class="fa-solid fa-user-secret text-teal-600 text-lg mb-1"></i>
+              <p class="text-xs font-extrabold text-slate-800">Bisa Anonim</p>
+              <p class="text-[11px] text-slate-500">Pakai nama samaran</p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm border border-sky-100 rounded-2xl p-3 text-center">
+              <i class="fa-solid fa-lock text-sky-600 text-lg mb-1"></i>
+              <p class="text-xs font-extrabold text-slate-800">100% Rahasia</p>
+              <p class="text-[11px] text-slate-500">Asas kerahasiaan BK</p>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm border border-amber-100 rounded-2xl p-3 text-center">
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-lg mb-1"></i>
+              <p class="text-xs font-extrabold text-slate-800">Respon Cepat</p>
+              <p class="text-[11px] text-slate-500">Web & WhatsApp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustrasi Interaktif Sahabat Sebaya (SVG Custom Ramah Remaja) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-teal-900/5 border border-teal-100 relative animate-float">
+            <div class="bg-gradient-to-br from-teal-50 via-sky-50 to-amber-50 rounded-3xl p-6 text-center">
+              <!-- Ilustrasi SVG Konseling Sebaya -->
+              <svg class="w-full max-w-[290px] mx-auto h-auto" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Bubble -->
+                <circle cx="180" cy="130" r="105" fill="#CCFBF1" opacity="0.7"/>
+                <circle cx="255" cy="70" r="32" fill="#BAE6FD" opacity="0.8"/>
+                <circle cx="95" cy="185" r="26" fill="#FDE68A" opacity="0.8"/>
+                
+                <!-- Chat Bubble Kiri -->
+                <rect x="42" y="42" width="128" height="44" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+                <circle cx="72" cy="64" r="4" fill="#0D9488"/>
+                <circle cx="88" cy="64" r="4" fill="#0D9488"/>
+                <circle cx="104" cy="64" r="4" fill="#0D9488"/>
+                <path d="M122 64H148" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Chat Bubble Kanan (Hati) -->
+                <rect x="195" y="34" width="120" height="44" rx="16" fill="#0284C7"/>
+                <path d="M255 64C255 64 242 55.5 242 48.5C242 44.5 245 42 248.5 42C251 42 253.5 43.5 255 46C256.5 43.5 259 42 261.5 42C265 42 268 44.5 268 48.5C268 55.5 255 64 255 64Z" fill="#FDE047"/>
+
+                <!-- Karakter Remaja 1 (Kiri - Siswa Bercerita) -->
+                <circle cx="125" cy="135" r="30" fill="#FDBA74"/>
+                <path d="M95 130C95 110 110 98 125 98C142 98 155 110 155 130C148 120 135 118 125 118C112 118 102 122 95 130Z" fill="#1E293B"/>
+                <circle cx="116" cy="136" r="3" fill="#1E293B"/>
+                <circle cx="134" cy="136" r="3" fill="#1E293B"/>
+                <path d="M119 147C122 150 128 150 131 147" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Seragam Biru SMP -->
+                <path d="M82 225C82 192 100 175 125 175C150 175 168 192 168 225H82Z" fill="#0284C7"/>
+                <path d="M112 175L125 195L138 175H112Z" fill="#FFFFFF"/>
+
+                <!-- Karakter Remaja 2 (Kanan - Konselor Sebaya PIK-R) -->
+                <circle cx="235" cy="135" r="30" fill="#FED7AA"/>
+                <!-- Hijab / Rambut Rapi -->
+                <path d="M200 140C200 112 215 96 235 96C255 96 270 112 270 140C270 165 258 178 235 178C212 178 200 165 200 140Z" fill="#0F766E"/>
+                <circle cx="235" cy="137" r="24" fill="#FED7AA"/>
+                <circle cx="227" cy="136" r="3" fill="#1E293B"/>
+                <circle cx="243" cy="136" r="3" fill="#1E293B"/>
+                <path d="M228 146C232 151 238 151 242 146" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Rompi PIK-R Toska -->
+                <path d="M192 225C192 192 210 175 235 175C260 175 278 192 278 225H192Z" fill="#0D9488"/>
+                <rect x="242" y="192" width="18" height="10" rx="3" fill="#FDE047"/>
+              </svg>
+
+              <div class="mt-4 bg-white rounded-2xl p-4 shadow-sm border border-teal-100 text-left">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-teal-700 uppercase tracking-wide">Salam GenRe! 👌</span>
+                  <span class="text-[11px] font-semibold text-slate-400">SPENSARIC Peduli</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mt-1 font-medium">
+                  "Remaja sehat, cerdas, ceria, dan berakhlak mulia. Curhatmu aman bersama sahabat sebaya!"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 3: TENTANG LAYANAN WEBSITE, PENGERTIAN BK & PIK-R              -->
+  <!-- ===================================================================== -->
+  <section id="tentang" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Mengenal Layanan Kami</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Sinergi BK & PIK-R di SMPN 1 Lubuk Linggau</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Website ini hadir sebagai jembatan digital agar seluruh siswa SPENSARIC lebih mudah mendapatkan pendampingan psikologis, informasi kesehatan remaja, dan teman bercerita.
+        </p>
+      </div>
+
+      <!-- 3 Kartu Utama: Layanan Website, Pengertian BK, Pengertian PIK-R -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Kartu 1: Layanan Website -->
+        <div class="bg-gradient-to-b from-amber-50/70 to-white border border-amber-200/80 rounded-3xl p-7 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shadow-md shadow-amber-500/20 mb-5">
+            <i class="fa-solid fa-laptop-medical"></i>
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-slate-900 mb-2">Tentang Layanan Website</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Platform konseling digital ramah remaja karya pengurus <strong>PIK-R SPENSARIC</strong>. Dirancang agar siswa yang malu datang langsung ke ruang BK dapat memulai cerita dari mana saja.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-slate-700">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Live Chat anonim maupun identitas</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Terhubung langsung WhatsApp konselor</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-500"></i> Reservasi jadwal konseling tatap muka</li>
+          </ul>
+        </div>
+
+        <!-- Kartu 2: Pengertian BK di Sekolah -->
+        <div class="bg-gradient-to-b from-sky-50/80 to-white border border-sky-200/80 rounded-3xl p-7 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl shadow-md shadow-sky-600/20 mb-5">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-slate-900 mb-2">Apa itu BK di Sekolah?</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <strong>Bimbingan dan Konseling (BK)</strong> adalah layanan bantuan profesional oleh <strong>Guru BK</strong> untuk membantu peserta didik mencapai perkembangan optimal secara pribadi, sosial, belajar, dan karier.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-slate-700">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> BK bukan "polisi sekolah" atau tempat hukuman</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> Sahabat siswa dalam memecahkan masalah</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> Dijamin kode etik kerahasiaan profesional</li>
+          </ul>
+        </div>
+
+        <!-- Kartu 3: Pengertian PIK-R SPENSARIC -->
+        <div class="bg-gradient-to-b from-teal-50/80 to-white border border-teal-200/80 rounded-3xl p-7 shadow-sm hover:shadow-md transition">
+          <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl shadow-md shadow-teal-600/20 mb-5">
+            <i class="fa-solid fa-people-group"></i>
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-slate-900 mb-2">Apa itu PIK-R SPENSARIC?</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            <strong>Pusat Informasi dan Konseling Remaja (PIK-R)</strong> adalah wadah kegiatan program GenRe yang dikelola <em>dari, oleh, dan untuk remaja</em> SMP Negeri 1 Lubuk Linggau di bawah bimbingan Guru BK.
+          </p>
+          <ul class="space-y-2 text-xs font-semibold text-slate-700">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Pendidik Sebaya & Konselor Sebaya terlatih</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Edukasi Triad KRR & Pendewasaan Usia Perkawinan</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-teal-600"></i> Tempat curhat nyaman antar sesama teman</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 4: TOPIK KONSELING INTERAKTIF                                  -->
+  <!-- ===================================================================== -->
+  <section id="topik" class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="bg-teal-100 text-teal-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Pilih Topik Ceritamu</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Topik Layanan Konseling</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Klik salah satu kartu topik di bawah ini untuk langsung memulai sesi <strong>Live Chat</strong> atau mengisi formulir <strong>Janji Tatap Muka</strong> sesuai topik yang kamu butuhkan.
+          </p>
+        </div>
+      </div>
+
+      <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Kartu topik dirender melalui JS agar interaktif -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 5: TIM PENDAMPING (GURU BK & PENGURUS PIK-R)                   -->
+  <!-- ===================================================================== -->
+  <section id="tim" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Siap Mendengarkanmu</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Tim Pendamping & Sahabat Sebaya</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Kenali Bapak/Ibu Guru BK serta kakak & teman pengurus PIK-R SPENSARIC. Kamu bisa langsung menyapa mereka via WhatsApp dengan sekali klik!
+        </p>
+      </div>
+
+      <!-- Filter Kategori Tim -->
+      <div class="flex justify-center gap-2 mb-8">
+        <button onclick="filterTeam('all')" id="filterAllBtn" class="team-filter-btn bg-teal-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm transition">
+          Semua Pendamping
+        </button>
+        <button onclick="filterTeam('Guru BK')" id="filterGuruBtn" class="team-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+          Guru BK
+        </button>
+        <button onclick="filterTeam('Pengurus PIK-R')" id="filterPikrBtn" class="team-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+          Pengurus PIK-R
+        </button>
+      </div>
+
+      <!-- Grid Kartu Tim Pendamping (Dinamis dari Data WA yang Bisa Diedit Guru BK) -->
+      <div id="teamCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dirender melalui JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 6: LAYANAN KONSELING ONLINE (LIVE CHAT & DIRECT WHATSAPP)      -->
+  <!-- ===================================================================== -->
+  <section id="konseling-online" class="py-16 sm:py-20 bg-gradient-to-br from-teal-50 via-sky-50 to-white border-t border-teal-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Konseling Digital</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Live Chat Sahabat Sebaya & WhatsApp</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-3">
+          Pilih cara yang paling membuatmu nyaman: ngobrol langsung di ruang <strong>Live Chat Web</strong> (bisa anonim) atau lanjutkan percakapan pribadi via <strong>WhatsApp</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- KOLOM KIRI (7 Cols): LIVE CHAT INTERAKTIF DALAM WEB -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-teal-100 overflow-hidden">
+          <!-- Header Chat Box -->
+          <div class="bg-gradient-to-r from-teal-600 to-sky-600 px-6 py-4 text-white flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base leading-tight">Live Chat PIK-R SPENSARIC</h3>
+                <p class="text-xs text-teal-100 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-300 inline-block"></span>
+                  Konselor Sebaya & Guru BK Siap Mendengarkan
+                </p>
+              </div>
+            </div>
+            <span id="activeChatTopicBadge" class="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
+              Topik: Umum
+            </span>
+          </div>
+
+          <!-- Pengaturan Identitas Siswa (Mode Anonim / Nama Asli) -->
+          <div class="bg-slate-50 px-6 py-3 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-700">Identitasmu:</span>
+              <input type="text" id="chatSenderAlias" value="Siswa Anonim #SPENSARIC" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-slate-800 font-semibold focus:outline-none focus:border-teal-500 w-48" />
+              <button type="button" onclick="generateRandomAlias()" class="text-teal-700 hover:text-teal-900 font-bold underline" title="Acak nama samaran">
+                <i class="fa-solid fa-shuffle"></i> Acak Nama
+              </button>
+            </div>
+            <select id="chatTopicSelect" onchange="updateChatTopicBadge()" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-semibold text-slate-700 focus:outline-none focus:border-teal-500">
+              <option value="Umum">Topik: Umum / Curhat Bebas</option>
+              <option value="Masalah Belajar">Topik: Masalah Belajar</option>
+              <option value="Pertemanan & Bullying">Topik: Pertemanan & Bullying</option>
+              <option value="Percintaan Remaja">Topik: Percintaan Remaja</option>
+              <option value="Kesehatan Reproduksi & PUP">Topik: Kesehatan Reproduksi & PUP</option>
+              <option value="Masalah Keluarga">Topik: Masalah Keluarga</option>
+              <option value="Pengembangan Diri & Bakat">Topik: Pengembangan Diri & Bakat</option>
+            </select>
+          </div>
+
+          <!-- Area Pesan Chat -->
+          <div id="publicChatMessages" class="p-6 h-80 sm:h-96 overflow-y-auto space-y-4 bg-slate-50/40">
+            <!-- Pesan chat dirender via JS -->
+          </div>
+
+          <!-- Input Kirim Pesan Live Chat -->
+          <form onsubmit="sendStudentChatMessage(event)" class="p-4 bg-white border-t border-slate-200 flex gap-2">
+            <input type="text" id="studentChatInput" placeholder="Ceritakan apa yang sedang kamu rasakan di sini..." class="flex-1 bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-teal-500 transition" required />
+            <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-3 rounded-2xl shadow-md shadow-teal-600/20 flex items-center gap-2 transition shrink-0">
+              <span>Kirim</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- KOLOM KANAN (5 Cols): HUBUNGI LANGSUNG VIA WHATSAPP -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-emerald-100 p-6 sm:p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-md shadow-emerald-500/20 shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-slate-900">Terhubung ke WhatsApp</h3>
+              <p class="text-xs text-slate-500">Pilih Pengurus PIK-R atau Guru BK di bawah ini</p>
+            </div>
+          </div>
+
+          <!-- Pilih Topik Pesan Otomatis WA -->
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-2">
+            <label for="waTopicPreset" class="block text-xs font-extrabold text-emerald-900">
+              1. Pilih Topik Pesan Otomatis WhatsApp:
+            </label>
+            <select id="waTopicPreset" class="w-full bg-white border border-emerald-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-600">
+              <option value="Curhat Sahabat Sebaya">Curhat Sahabat Sebaya</option>
+              <option value="Masalah Belajar & Nilai">Masalah Belajar & Nilai</option>
+              <option value="Pertemanan & Anti-Bullying">Pertemanan & Anti-Bullying</option>
+              <option value="Percintaan & Emosi Remaja">Percintaan & Emosi Remaja</option>
+              <option value="Kesehatan Reproduksi & PUP">Kesehatan Reproduksi & PUP</option>
+              <option value="Masalah Keluarga">Masalah Keluarga</option>
+              <option value="Pengembangan Bakat & Minat">Pengembangan Bakat & Minat</option>
+            </select>
+          </div>
+
+          <!-- Daftar Tombol WhatsApp Dinamis (Bisa Diedit oleh Guru BK) -->
+          <div class="space-y-2">
+            <p class="text-xs font-extrabold text-slate-700">2. Klik Kontak untuk Membuka WhatsApp:</p>
+            <div id="waQuickMenuContainer" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              <!-- Dirender via JS dari localStorage -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 7: BUAT JANJI TATAP MUKA DI SEKOLAH                            -->
+  <!-- ===================================================================== -->
+  <section id="janji-temu" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Informasi Ruang Konseling Sekolah -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Konseling Tatap Muka</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            Buat Janji Konseling di Sekolah
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Lebih nyaman bercerita secara langsung? Atur jadwal pertemuanmu di <strong>Ruang BK</strong> atau <strong>Pojok Sahabat PIK-R SPENSARIC</strong> pada jam istirahat maupun sepulang sekolah tanpa mengganggu jam pelajaran.
+          </p>
+
+          <div class="space-y-3">
+            <div class="flex items-start gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">Lokasi Nyaman & Privat</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Ruang Konseling Individu BK & Pojok Literasi PIK-R SMP Negeri 1 Lubuk Linggau.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">Waktu Fleksibel</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Istirahat Pertama (09.30), Istirahat Kedua (12.00), atau Sepulang Sekolah (14.15 WIB).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulir Buat Janji Tatap Muka -->
+        <div class="lg:col-span-7">
+          <form id="appointmentForm" onsubmit="submitAppointment(event)" class="bg-gradient-to-br from-slate-50 to-teal-50/40 border border-teal-200/80 rounded-3xl p-6 sm:p-8 shadow-lg space-y-4">
+            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-teal-600"></i> Formulir Jadwal Tatap Muka
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap / Inisial *</label>
+                <input type="text" id="apptName" placeholder="Contoh: Raka Pratama / R.P" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Kelas *</label>
+                <select id="apptClass" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required>
+                  <option value="">-- Pilih Kelas --</option>
+                  <option value="Kelas VII">Kelas VII (7)</option>
+                  <option value="Kelas VIII">Kelas VIII (8)</option>
+                  <option value="Kelas IX">Kelas IX (9)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Ingin Bertemu Dengan *</label>
+                <select id="apptCounselorType" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required>
+                  <option value="Konselor Sebaya PIK-R">Konselor Sebaya PIK-R (Teman Sebaya)</option>
+                  <option value="Guru BK SMPN 1">Pendamping Guru BK (Profesional)</option>
+                  <option value="Pendampingan Bersama (PIK-R & Guru BK)">Pendampingan Bersama (PIK-R & Guru BK)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Topik Konseling *</label>
+                <select id="apptTopic" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required>
+                  <option value="Masalah Belajar">Masalah Belajar</option>
+                  <option value="Pertemanan & Bullying">Pertemanan & Bullying</option>
+                  <option value="Percintaan Remaja">Percintaan Remaja</option>
+                  <option value="Kesehatan Reproduksi & PUP">Kesehatan Reproduksi & PUP</option>
+                  <option value="Masalah Keluarga">Masalah Keluarga</option>
+                  <option value="Pengembangan Diri & Bakat">Pengembangan Diri & Bakat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Tanggal Pertemuan *</label>
+                <input type="date" id="apptDate" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Waktu di Sekolah *</label>
+                <select id="apptTime" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required>
+                  <option value="Istirahat 1 (09.30 - 10.00 WIB)">Istirahat 1 (09.30 - 10.00 WIB)</option>
+                  <option value="Istirahat 2 (12.00 - 12.30 WIB)">Istirahat 2 (12.00 - 12.30 WIB)</option>
+                  <option value="Sepulang Sekolah (14.15 - 15.00 WIB)">Sepulang Sekolah (14.15 - 15.00 WIB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Singkat (Opsional)</label>
+              <textarea id="apptNote" rows="2" placeholder="Tuliskan sedikit gambaran hal yang ingin didiskusikan..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-teal-600/20 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Kirim Permintaan Janji Tatap Muka</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center">
+              <i class="fa-solid fa-hands-holding-child"></i>
+            </div>
+            <span class="font-display font-extrabold text-lg text-white">PIK-R SPENSARIC</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Pusat Informasi dan Konseling Remaja SMP Negeri 1 Lubuk Linggau. Mengusung semangat <strong>Sahabat Konselor Sebaya</strong> untuk mewujudkan remaja yang sehat, berkarakter, dan berprestasi.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Akses Cepat</h4>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="#tentang" class="hover:text-teal-400 transition">Pengertian BK & PIK-R</a></li>
+            <li><a href="#topik" class="hover:text-teal-400 transition">Topik Konseling Remaja</a></li>
+            <li><a href="#konseling-online" class="hover:text-teal-400 transition">Live Chat & WhatsApp Konselor</a></li>
+            <li><a href="#janji-temu" class="hover:text-teal-400 transition">Buat Janji Tatap Muka</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Akses 3 Peran Pengguna</h4>
+          <p class="text-xs text-slate-400 mb-3">Masuk sesuai peran Anda untuk mengakses fitur khusus:</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openLoginModal('siswa')" class="bg-slate-800 hover:bg-teal-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">Login Siswa</button>
+            <button onclick="openLoginModal('pikr')" class="bg-slate-800 hover:bg-sky-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">Pengurus PIK-R</button>
+            <button onclick="openLoginModal('gurubk')" class="bg-slate-800 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition">Guru BK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>&copy; 2026 PIK-R SPENSARIC - SMP Negeri 1 Lubuk Linggau. Karya Remaja GenRe.</p>
+        <p>Gratis & Siap Deploy di GitHub Pages • Salam GenRe! 👌</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL LOGIN 3 BAGIAN (SISWA / PENGURUS PIK-R / PENDAMPING GURU BK)    -->
+  <!-- ===================================================================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+      <!-- Header Modal -->
+      <div class="bg-gradient-to-r from-teal-600 to-sky-600 px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-xl">Portal Masuk 3 Peran</h3>
+          <p class="text-xs text-teal-100">PIK-R SPENSARIC • SMPN 1 Lubuk Linggau</p>
+        </div>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Pilihan Tab 3 Peran -->
+      <div class="grid grid-cols-3 bg-slate-100 p-1.5 m-4 rounded-2xl gap-1">
+        <button type="button" onclick="selectLoginTab('siswa')" id="tabLoginSiswa" class="login-role-tab py-2 px-2 rounded-xl text-xs font-extrabold transition bg-white text-teal-700 shadow-sm">
+          <i class="fa-solid fa-user-graduate block text-sm mb-0.5"></i> Siswa
+        </button>
+        <button type="button" onclick="selectLoginTab('pikr')" id="tabLoginPikr" class="login-role-tab py-2 px-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-hands-holding-child block text-sm mb-0.5"></i> Pengurus PIK-R
+        </button>
+        <button type="button" onclick="selectLoginTab('gurubk')" id="tabLoginGuruBk" class="login-role-tab py-2 px-2 rounded-xl text-xs font-extrabold transition text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-user-tie block text-sm mb-0.5"></i> Guru BK
+        </button>
+      </div>
+
+      <!-- Form Login Dinamis Berdasarkan Tab -->
+      <div class="px-6 pb-6">
+        <!-- Form 1: Siswa -->
+        <form id="formLoginSiswa" onsubmit="handleLoginSubmit(event, 'siswa')" class="space-y-4">
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3 text-xs text-teal-900">
+            <strong>Akses Siswa:</strong> Masuk tanpa kata sandi. Kamu boleh menggunakan nama asli atau inisial/anonim untuk melihat jurnal perasaan & status janji temu.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan / Inisial Siswa</label>
+            <input type="text" id="loginSiswaName" placeholder="Contoh: Nabila / Siswa Anonim" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+            <select id="loginSiswaClass" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-teal-500">
+              <option value="Kelas VII">Kelas VII</option>
+              <option value="Kelas VIII">Kelas VIII</option>
+              <option value="Kelas IX">Kelas IX</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-2xl shadow-md transition">
+            Masuk sebagai Siswa
+          </button>
+        </form>
+
+        <!-- Form 2: Pengurus PIK-R -->
+        <form id="formLoginPikr" onsubmit="handleLoginSubmit(event, 'pikr')" class="hidden space-y-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-xs text-sky-900">
+            <strong>Khusus Konselor Sebaya PIK-R:</strong> Gunakan akun pengurus untuk membalas Live Chat siswa & melihat jadwal konseling sebaya.<br/>
+            <span class="inline-block mt-1 font-mono bg-white px-2 py-0.5 rounded border border-sky-200">Sandi Demo: <strong id="demoHintPikr">pikr2026</strong></span>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pengurus PIK-R</label>
+            <input type="text" id="loginPikrName" placeholder="Contoh: Kak Alya (Konselor Sebaya)" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Pengurus PIK-R</label>
+            <input type="password" id="loginPikrPass" placeholder="Masukkan kata sandi..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500" required />
+          </div>
+          <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-2xl shadow-md transition">
+            Masuk Dashboard Pengurus PIK-R
+          </button>
+        </form>
+
+        <!-- Form 3: Pendamping Guru BK -->
+        <form id="formLoginGuruBk" onsubmit="handleLoginSubmit(event, 'gurubk')" class="hidden space-y-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-950">
+            <strong>Pendamping Guru BK (Admin):</strong> Dapat mengedit <strong>Logo Sekolah</strong> di pojok kiri atas, mengatur <strong>Menu & Nomor WhatsApp</strong>, serta memantau seluruh layanan.<br/>
+            <span class="inline-block mt-1 font-mono bg-white px-2 py-0.5 rounded border border-amber-200">Sandi Demo: <strong id="demoHintGuru">gurubk2026</strong></span>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pendamping Guru BK</label>
+            <input type="text" id="loginGuruName" value="Guru BK SMPN 1 Lubuk Linggau" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" required />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Guru BK</label>
+            <input type="password" id="loginGuruPass" placeholder="Masukkan kata sandi Guru BK..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500" required />
+          </div>
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-2xl shadow-md transition">
+            Masuk Dashboard Guru BK
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIKA INTERAKTIF & PENYIMPANAN LOKAL (GITHUB PAGES READY) -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATA DEFAULT & STATE APLIKASI (Tersimpan di localStorage)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      LOGO: 'spensaric_school_logo_v1',
+      WA_CONTACTS: 'spensaric_wa_contacts_v1',
+      CHATS: 'spensaric_live_chats_v1',
+      APPOINTMENTS: 'spensaric_appointments_v1',
+      PASSWORDS: 'spensaric_passwords_v1',
+      SESSION: 'spensaric_active_session_v1'
+    };
+
+    // Data Topik Konseling
+    const COUNSELING_TOPICS = [
+      {
+        id: 'belajar',
+        title: 'Masalah Belajar',
+        icon: 'fa-book-open-reader',
+        color: 'sky',
+        desc: 'Sulit konsentrasi, manajemen waktu tugas sekolah, cemas menghadapi ujian, atau motivasi belajar menurun.'
+      },
+      {
+        id: 'pertemanan',
+        title: 'Pertemanan & Bullying',
+        icon: 'fa-user-group',
+        color: 'teal',
+        desc: 'Konflik dengan teman sebaya, merasa kesepian, perundungan (bullying) langsung maupun di media sosial.'
+      },
+      {
+        id: 'percintaan',
+        title: 'Percintaan Remaja',
+        icon: 'fa-heart',
+        color: 'rose',
+        desc: 'Mengelola perasaan suka pada teman, galau, menjaga batasan pergaulan sehat di masa remaja SMP.'
+      },
+      {
+        id: 'kespro',
+        title: 'Kesehatan Reproduksi & PUP',
+        icon: 'fa-shield-heart',
+        color: 'emerald',
+        desc: 'Edukasi pubertas, menjaga kebersihan & kesehatan diri, serta Pendewasaan Usia Perkawinan (GenRe).'
+      },
+      {
+        id: 'keluarga',
+        title: 'Masalah Keluarga',
+        icon: 'fa-house-chimney-heart',
+        color: 'amber',
+        desc: 'Kurang komunikasi dengan orang tua, tekanan di rumah, atau butuh ruang aman untuk menenangkan pikiran.'
+      },
+      {
+        id: 'bakat',
+        title: 'Pengembangan Diri & Bakat',
+        icon: 'fa-rocket',
+        color: 'indigo',
+        desc: 'Mengenali potensi diri, kepercayaan diri berbicara di depan umum, serta rencana pemilihan SMA/SMK impian.'
+      }
+    ];
+
+    // Default Kontak WhatsApp Pengurus PIK-R & Guru BK SMPN 1 Lubuk Linggau
+    const DEFAULT_WA_CONTACTS = [
+      {
+        id: 'wa-1',
+        name: 'Ibu Dra. Hj. Marlina, M.Pd',
+        category: 'Guru BK',
+        role: 'Koordinator Guru BK SMPN 1',
+        phone: '6281271001101',
+        specialty: 'Konseling Pribadi, Belajar & Keluarga',
+        online: true
+      },
+      {
+        id: 'wa-2',
+        name: 'Bapak Ahmad Fauzi, S.Pd',
+        category: 'Guru BK',
+        role: 'Guru BK & Pembina PIK-R',
+        phone: '6281373002202',
+        specialty: 'Pengembangan Diri, Sosial & Anti-Bullying',
+        online: true
+      },
+      {
+        id: 'wa-3',
+        name: 'Kak Alya Putri (Kelas IX)',
+        category: 'Pengurus PIK-R',
+        role: 'Ketua & Konselor Sebaya PIK-R',
+        phone: '6282184003303',
+        specialty: 'Curhat Pertemanan & Motivasi Belajar',
+        online: true
+      },
+      {
+        id: 'wa-4',
+        name: 'Kak M. Rafi Akbar (Kelas IX)',
+        category: 'Pengurus PIK-R',
+        role: 'Konselor Sebaya Putra PIK-R',
+        phone: '6285268004404',
+        specialty: 'Pergaulan Remaja, Bakat & Kesehatan Remaja',
+        online: true
+      }
+    ];
+
+    // Default Pesan Awal Live Chat
+    const DEFAULT_CHATS = [
+      {
+        id: 'chat-init-1',
+        sender: 'Konselor Sebaya PIK-R',
+        role: 'counselor',
+        topic: 'Umum',
+        text: 'Halo sahabat SPENSARIC! 👋 Selamat datang di ruang Live Chat PIK-R SMP Negeri 1 Lubuk Linggau. Kamu bisa bercerita secara anonim di sini. Ada yang sedang kamu pikirkan hari ini?',
+        time: '08:00'
+      }
+    ];
+
+    // Default Janji Temu Contoh
+    const DEFAULT_APPOINTMENTS = [
+      {
+        id: 'appt-sample-1',
+        name: 'Siswa Contoh (D.A)',
+        studentClass: 'Kelas VIII',
+        counselorType: 'Konselor Sebaya PIK-R',
+        topic: 'Masalah Belajar',
+        date: new Date().toISOString().split('T')[0],
+        time: 'Istirahat 1 (09.30 - 10.00 WIB)',
+        note: 'Ingin diskusi tips mengatur jadwal belajar.',
+        status: 'Dikonfirmasi'
+      }
+    ];
+
+    // =========================================================================
+    // 2. HELPER PENYIMPANAN LOKAL & NOTIFIKASI TOAST
+    // =========================================================================
+    function getStoredData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function setStoredData(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast('Penyimpanan penuh. Coba gunakan ukuran gambar logo yang lebih kecil (< 500KB).', 'error');
+      }
+    }
+
+    function getPasswords() {
+      return getStoredData(STORAGE_KEYS.PASSWORDS, {
+        pikr: 'pikr2026',
+        gurubk: 'gurubk2026'
+      });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 border-teal-500 text-white',
+        error: 'bg-rose-950 border-rose-500 text-rose-100',
+        info: 'bg-sky-950 border-sky-400 text-sky-100'
+      };
+      const icons = {
+        success: 'fa-circle-check text-teal-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-sky-400'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-l-4 shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.success}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.success} text-base shrink-0"></i>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // =========================================================================
+    // 3. MANAJEMEN LOGO SEKOLAH (POJOK KIRI ATAS - DAPAT DIEDIT GURU BK)
+    // =========================================================================
+    function applySchoolLogo() {
+      const savedLogo = localStorage.getItem(STORAGE_KEYS.LOGO);
+      const imgEl = document.getElementById('schoolLogoImg');
+      const svgEl = document.getElementById('schoolLogoDefaultSvg');
+      const adminPreview = document.getElementById('adminLogoPreviewBox');
+
+      if (savedLogo) {
+        imgEl.src = savedLogo;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+        if (adminPreview) {
+          adminPreview.innerHTML = `<img src="${savedLogo}" alt="Preview Logo" class="w-full h-full object-contain" />`;
+        }
+      } else {
+        imgEl.classList.add('hidden');
+        svgEl.classList.remove('hidden');
+        if (adminPreview) {
+          adminPreview.innerHTML = `<span class="text-[11px] font-extrabold text-teal-700 text-center">Logo Default</span>`;
+        }
+      }
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Harap pilih file gambar (PNG, JPG, atau SVG).', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        localStorage.setItem(STORAGE_KEYS.LOGO, e.target.result);
+        applySchoolLogo();
+        showToast('Logo sekolah berhasil diperbarui di pojok kiri atas!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveLogoFromUrl() {
+      const url = document.getElementById('logoUrlInput').value.trim();
+      if (!url) {
+        showToast('Masukkan tautan URL gambar terlebih dahulu.', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.LOGO, url);
+      applySchoolLogo();
+      document.getElementById('logoUrlInput').value = '';
+      showToast('Logo sekolah dari URL berhasil diterapkan!');
+    }
+
+    function resetSchoolLogo() {
+      localStorage.removeItem(STORAGE_KEYS.LOGO);
+      applySchoolLogo();
+      showToast('Logo sekolah dikembalikan ke tampilan bawaan.', 'info');
+    }
+
+    function openGuruBkLogoTab() {
+      scrollToWorkspace();
+      switchGuruTab('tabLogoWa');
+    }
+
+    // =========================================================================
+    // 4. RENDER TOPIK KONSELING INTERAKTIF
+    // =========================================================================
+    function renderTopics() {
+      const grid = document.getElementById('topicsGrid');
+      const colorMap = {
+        sky: 'bg-sky-100 text-sky-700 border-sky-200 hover:border-sky-400',
+        teal: 'bg-teal-100 text-teal-700 border-teal-200 hover:border-teal-400',
+        rose: 'bg-rose-100 text-rose-700 border-rose-200 hover:border-rose-400',
+        emerald: 'bg-emerald-100 text-emerald-700 border-emerald-200 hover:border-emerald-400',
+        amber: 'bg-amber-100 text-amber-700 border-amber-200 hover:border-amber-400',
+        indigo: 'bg-indigo-100 text-indigo-700 border-indigo-200 hover:border-indigo-400'
+      };
+
+      grid.innerHTML = COUNSELING_TOPICS.map(topic => `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl ${colorMap[topic.color]} flex items-center justify-center text-xl mb-4 transition group-hover:scale-110">
+              <i class="fa-solid ${topic.icon}"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg text-slate-900 mb-2">${topic.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">${topic.desc}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+            <button onclick="startChatWithTopic('${topic.title}')" class="flex-1 bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white font-bold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-comments"></i> Live Chat
+            </button>
+            <button onclick="bookApptWithTopic('${topic.title}')" class="flex-1 bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white font-bold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-calendar-plus"></i> Janji Temu
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startChatWithTopic(topicTitle) {
+      const select = document.getElementById('chatTopicSelect');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase().includes(topicTitle.toLowerCase().split(' ')[0])) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      updateChatTopicBadge();
+      document.getElementById('konseling-online').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('studentChatInput').focus();
+      showToast(`Topik "${topicTitle}" dipilih di Live Chat.`, 'info');
+    }
+
+    function bookApptWithTopic(topicTitle) {
+      const select = document.getElementById('apptTopic');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.toLowerCase().includes(topicTitle.toLowerCase().split(' ')[0])) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('janji-temu').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Topik "${topicTitle}" disiapkan di form Janji Tatap Muka.`, 'info');
+    }
+
+    // =========================================================================
+    // 5. TIM PENDAMPING & MENU WHATSAPP DINAMIS (EDITABLE OLEH GURU BK)
+    // =========================================================================
+    let currentTeamFilter = 'all';
+
+    function getWaContacts() {
+      return getStoredData(STORAGE_KEYS.WA_CONTACTS, DEFAULT_WA_CONTACTS);
+    }
+
+    function filterTeam(category) {
+      currentTeamFilter = category;
+      document.querySelectorAll('.team-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeBtn = category === 'all' ? 'filterAllBtn' : (category === 'Guru BK' ? 'filterGuruBtn' : 'filterPikrBtn');
+      const el = document.getElementById(activeBtn);
+      el.classList.remove('bg-slate-100', 'text-slate-700');
+      el.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+
+      renderTeamAndWaMenu();
+    }
+
+    function buildWhatsAppUrl(phone, counselorName) {
+      const cleanPhone = phone.replace(/[^0-9]/g, '');
+      const topicEl = document.getElementById('waTopicPreset');
+      const topic = topicEl ? topicEl.value : 'Konseling Sahabat Sebaya';
+      const message = `Halo ${counselorName}, salam GenRe! Saya siswa SMP Negeri 1 Lubuk Linggau ingin berkonsultasi melalui layanan Sahabat Konselor Sebaya PIK-R SPENSARIC terkait topik: *${topic}*.`;
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function openDirectWhatsApp(phone, counselorName) {
+      const url = buildWhatsAppUrl(phone, counselorName);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderTeamAndWaMenu() {
+      const contacts = getWaContacts();
+
+      // 1. Render Kartu Tim Pendamping di Bagian Publik
+      const teamContainer = document.getElementById('teamCardsContainer');
+      const filtered = currentTeamFilter === 'all' ? contacts : contacts.filter(c => c.category === currentTeamFilter);
+
+      teamContainer.innerHTML = filtered.map(person => {
+        const isGuru = person.category === 'Guru BK';
+        return `
+          <div class="bg-slate-50 border border-slate-200/90 rounded-3xl p-6 flex flex-col justify-between hover:bg-white hover:shadow-lg transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <div class="w-14 h-14 rounded-2xl ${isGuru ? 'bg-sky-600' : 'bg-teal-600'} text-white flex items-center justify-center text-2xl shadow-md">
+                  <i class="fa-solid ${isGuru ? 'fa-user-tie' : 'fa-user-graduate'}"></i>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full ${person.online ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                  <span class="w-2 h-2 rounded-full ${person.online ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+                  ${person.online ? 'Siap Mendengarkan' : 'Offline'}
+                </span>
+              </div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider ${isGuru ? 'text-sky-700' : 'text-teal-700'}">${person.category}</span>
+              <h3 class="font-display font-extrabold text-lg text-slate-900 mt-0.5">${person.name}</h3>
+              <p class="text-xs font-semibold text-slate-500 mb-3">${person.role}</p>
+              <div class="bg-white rounded-xl p-3 border border-slate-200/70 text-xs text-slate-600 mb-4">
+                <span class="font-bold text-slate-800">Fokus Pendampingan:</span> ${person.specialty}
+              </div>
+            </div>
+            <button onclick="openDirectWhatsApp('${person.phone}', '${person.name.replace(/'/g, "\\'")}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Chat WhatsApp Sekarang</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Menu Cepat WhatsApp di Seksi Konseling Online
+      const waQuickMenu = document.getElementById('waQuickMenuContainer');
+      waQuickMenu.innerHTML = contacts.map(person => {
+        const isGuru = person.category === 'Guru BK';
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 bg-slate-50/70 hover:bg-emerald-50/40 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${isGuru ? 'bg-sky-100 text-sky-800' : 'bg-teal-100 text-teal-800'}">${person.category}</span>
+                <span class="w-2 h-2 rounded-full ${person.online ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+              </div>
+              <p class="font-bold text-sm text-slate-900 truncate mt-1">${person.name}</p>
+              <p class="text-[11px] text-slate-500 truncate">${person.role}</p>
+            </div>
+            <button onclick="openDirectWhatsApp('${person.phone}', '${person.name.replace(/'/g, "\\'")}')" class="shrink-0 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>Chat WA</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Render Panel Editor Kontak WA di Dashboard Guru BK
+      const adminWaList = document.getElementById('adminWaList');
+      if (adminWaList) {
+        adminWaList.innerHTML = contacts.map((person, index) => `
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-3.5 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <input type="text" value="${person.name}" onchange="updateWaField(${index}, 'name', this.value)" class="sm:col-span-4 bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold" />
+              <select onchange="updateWaField(${index}, 'category', this.value)" class="sm:col-span-3 bg-slate-800 border border-slate-600 rounded-lg px-2 py-1.5 text-xs text-teal-300 font-semibold">
+                <option value="Guru BK" ${person.category === 'Guru BK' ? 'selected' : ''}>Guru BK</option>
+                <option value="Pengurus PIK-R" ${person.category === 'Pengurus PIK-R' ? 'selected' : ''}>Pengurus PIK-R</option>
+              </select>
+              <input type="text" value="${person.phone}" onchange="updateWaField(${index}, 'phone', this.value)" class="sm:col-span-3 bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono" />
+              <div class="sm:col-span-2 flex items-center justify-end gap-1.5">
+                <button type="button" onclick="toggleWaOnline(${index})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${person.online ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-400'}" title="Ubah Status Aktif">
+                  ${person.online ? 'Online' : 'Off'}
+                </button>
+                <button type="button" onclick="deleteWaContact(${index})" class="p-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white transition" title="Hapus Kontak">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" value="${person.role}" onchange="updateWaField(${index}, 'role', this.value)" placeholder="Jabatan" class="bg-slate-800/70 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-slate-300" />
+              <input type="text" value="${person.specialty}" onchange="updateWaField(${index}, 'specialty', this.value)" placeholder="Fokus pendampingan" class="bg-slate-800/70 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-slate-300" />
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function addWaContact(event) {
+      event.preventDefault();
+      const name = document.getElementById('newWaName').value.trim();
+      const category = document.getElementById('newWaCategory').value;
+      const role = document.getElementById('newWaRole').value.trim();
+      let phone = document.getElementById('newWaPhone').value.trim().replace(/[^0-9]/g, '');
+      const specialty = document.getElementById('newWaSpecialty').value.trim();
+
+      if (phone.startsWith('0')) {
+        phone = '62' + phone.slice(1);
+      }
+
+      const contacts = getWaContacts();
+      contacts.push({
+        id: 'wa-' + Date.now(),
+        name,
+        category,
+        role,
+        phone,
+        specialty,
+        online: true
+      });
+      setStoredData(STORAGE_KEYS.WA_CONTACTS, contacts);
+      event.target.reset();
+      renderTeamAndWaMenu();
+      showToast(`Kontak WhatsApp "${name}" berhasil ditambahkan!`);
+    }
+
+    function updateWaField(index, field, value) {
+      const contacts = getWaContacts();
+      if (!contacts[index]) return;
+      if (field === 'phone') {
+        value = value.replace(/[^0-9]/g, '');
+        if (value.startsWith('0')) value = '62' + value.slice(1);
+      }
+      contacts[index][field] = value;
+      setStoredData(STORAGE_KEYS.WA_CONTACTS, contacts);
+      renderTeamAndWaMenu();
+      showToast('Perubahan menu WhatsApp tersimpan.');
+    }
+
+    function toggleWaOnline(index) {
+      const contacts = getWaContacts();
+      if (!contacts[index]) return;
+      contacts[index].online = !contacts[index].online;
+      setStoredData(STORAGE_KEYS.WA_CONTACTS, contacts);
+      renderTeamAndWaMenu();
+    }
+
+    function deleteWaContact(index) {
+      const contacts = getWaContacts();
+      const removed = contacts.splice(index, 1);
+      setStoredData(STORAGE_KEYS.WA_CONTACTS, contacts);
+      renderTeamAndWaMenu();
+      showToast(`Kontak "${removed[0]?.name}" dihapus.`, 'info');
+    }
+
+    // =========================================================================
+    // 6. FITUR LIVE CHAT INTERAKTIF (SISWA <-> PENGURUS PIK-R / GURU BK)
+    // =========================================================================
+    function getChats() {
+      return getStoredData(STORAGE_KEYS.CHATS, DEFAULT_CHATS);
+    }
+
+    function generateRandomAlias() {
+      const animals = ['Kancil', 'Elang', 'Lumba-lumba', 'Merpati', 'Kupu-kupu', 'Rusa', 'Bintang'];
+      const adj = ['Ceria', 'Hebat', 'Tangguh', 'Bijak', 'Ramah', 'Kreatif'];
+      const randomName = `${animals[Math.floor(Math.random() * animals.length)]} ${adj[Math.floor(Math.random() * adj.length)]} #${Math.floor(10 + Math.random() * 89)}`;
+      document.getElementById('chatSenderAlias').value = randomName;
+    }
+
+    function updateChatTopicBadge() {
+      const val = document.getElementById('chatTopicSelect').value;
+      document.getElementById('activeChatTopicBadge').textContent = `Topik: ${val}`;
+    }
+
+    function renderAllChats() {
+      const chats = getChats();
+
+      // 1. Render di Halaman Publik (Tampilan Siswa)
+      const publicContainer = document.getElementById('publicChatMessages');
+      publicContainer.innerHTML = chats.map(msg => {
+        const isStudent = msg.role === 'student';
+        return `
+          <div class="flex flex-col ${isStudent ? 'items-end' : 'items-start'}">
+            <div class="flex items-center gap-1.5 mb-1 px-1">
+              <span class="text-[11px] font-bold ${isStudent ? 'text-teal-700' : 'text-sky-700'}">${msg.sender}</span>
+              <span class="text-[10px] text-slate-400">• ${msg.time}</span>
+            </div>
+            <div class="max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm ${
+              isStudent
+                ? 'bg-teal-600 text-white rounded-tr-none'
+                : 'bg-white border border-slate-200 text-slate-800 rounded-tl-none'
+            }">
+              ${!isStudent ? `<span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">Konselor SPENSARIC</span><br/>` : ''}
+              ${escapeHtml(msg.text)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      publicContainer.scrollTop = publicContainer.scrollHeight;
+
+      // 2. Render di Monitor Pengurus PIK-R & Guru BK
+      const adminChatHtml = chats.map(msg => {
+        const isStudent = msg.role === 'student';
+        return `
+          <div class="p-3 rounded-2xl text-xs ${isStudent ? 'bg-slate-800 border border-teal-500/40 text-slate-100' : 'bg-teal-950/60 border border-teal-700/50 text-teal-100'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold ${isStudent ? 'text-amber-300' : 'text-teal-300'}">${msg.sender} (${msg.topic || 'Umum'})</span>
+              <span class="text-[10px] text-slate-400">${msg.time}</span>
+            </div>
+            <p class="leading-relaxed">${escapeHtml(msg.text)}</p>
+          </div>
+        `;
+      }).join('');
+
+      const pikrMonitor = document.getElementById('pikrChatMonitor');
+      const guruMonitor = document.getElementById('guruChatMonitor');
+      if (pikrMonitor) {
+        pikrMonitor.innerHTML = adminChatHtml;
+        pikrMonitor.scrollTop = pikrMonitor.scrollHeight;
+      }
+      if (guruMonitor) {
+        guruMonitor.innerHTML = adminChatHtml;
+        guruMonitor.scrollTop = guruMonitor.scrollHeight;
+      }
+    }
+
+    function sendStudentChatMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('studentChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const sender = document.getElementById('chatSenderAlias').value.trim() || 'Siswa Anonim';
+      const topic = document.getElementById('chatTopicSelect').value;
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const chats = getChats();
+      chats.push({
+        id: 'chat-' + Date.now(),
+        sender,
+        role: 'student',
+        topic,
+        text,
+        time: nowTime
+      });
+      setStoredData(STORAGE_KEYS.CHATS, chats);
+      input.value = '';
+      renderAllChats();
+
+      // Simulasi Balasan Ramah Sahabat Sebaya (jika belum ada konselor yang membalas instan)
+      setTimeout(() => {
+        const updatedChats = getChats();
+        const empatheticReplies = [
+          `Terima kasih sudah berani bercerita, ${sender}. Perasaanmu sangat valid dan kami di PIK-R SPENSARIC mendengarkanmu. Mau ceritakan lebih lanjut apa yang paling membuatmu kepikiran soal "${topic}"?`,
+          `Halo ${sender}, kami memahami situasi yang sedang kamu hadapi. Kamu tidak sendirian di SMPN 1 Lubuk Linggau. Jika butuh obrolan lebih mendalam, kamu juga bisa klik tombol WhatsApp atau buat janji tatap muka ya.`
+        ];
+        const replyText = empatheticReplies[Math.floor(Math.random() * empatheticReplies.length)];
+        updatedChats.push({
+          id: 'chat-auto-' + Date.now(),
+          sender: 'Sahabat PIK-R (Respon Awal)',
+          role: 'counselor',
+          topic,
+          text: replyText,
+          time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        });
+        setStoredData(STORAGE_KEYS.CHATS, updatedChats);
+        renderAllChats();
+      }, 1100);
+    }
+
+    function sendCounselorReply(event, counselorLabel) {
+      event.preventDefault();
+      const inputEl = counselorLabel.includes('PIK-R')
+        ? document.getElementById('pikrReplyInput')
+        : document.getElementById('guruReplyInput');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      const session = getStoredData(STORAGE_KEYS.SESSION, null);
+      const senderName = session ? `${session.name} (${counselorLabel})` : counselorLabel;
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      const chats = getChats();
+      chats.push({
+        id: 'chat-counselor-' + Date.now(),
+        sender: senderName,
+        role: 'counselor',
+        topic: 'Pendampingan',
+        text,
+        time: nowTime
+      });
+      setStoredData(STORAGE_KEYS.CHATS, chats);
+      inputEl.value = '';
+      renderAllChats();
+      showToast('Balasan terkirim ke ruang Live Chat siswa!');
+    }
+
+    function clearAllChats() {
+      setStoredData(STORAGE_KEYS.CHATS, DEFAULT_CHATS);
+      renderAllChats();
+      showToast('Riwayat Live Chat berhasil direset.', 'info');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // 7. FITUR BUAT JANJI TATAP MUKA DI SEKOLAH
+    // =========================================================================
+    function getAppointments() {
+      return getStoredData(STORAGE_KEYS.APPOINTMENTS, DEFAULT_APPOINTMENTS);
+    }
+
+    function submitAppointment(event) {
+      event.preventDefault();
+      const appt = {
+        id: 'appt-' + Date.now(),
+        name: document.getElementById('apptName').value.trim(),
+        studentClass: document.getElementById('apptClass').value,
+        counselorType: document.getElementById('apptCounselorType').value,
+        topic: document.getElementById('apptTopic').value,
+        date: document.getElementById('apptDate').value,
+        time: document.getElementById('apptTime').value,
+        note: document.getElementById('apptNote').value.trim() || '-',
+        status: 'Menunggu Konfirmasi'
+      };
+
+      const list = getAppointments();
+      list.unshift(appt);
+      setStoredData(STORAGE_KEYS.APPOINTMENTS, list);
+
+      event.target.reset();
+      // Set default tanggal hari ini lagi
+      document.getElementById('apptDate').value = new Date().toISOString().split('T')[0];
+
+      renderAppointments();
+      showToast('Jadwal Janji Tatap Muka berhasil dikirim! Cek statusnya melalui Login Siswa.');
+    }
+
+    function confirmAppointmentStatus(id, newStatus) {
+      const list = getAppointments();
+      const idx = list.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        list[idx].status = newStatus;
+        setStoredData(STORAGE_KEYS.APPOINTMENTS, list);
+        renderAppointments();
+        showToast(`Status janji temu diubah menjadi "${newStatus}".`);
+      }
+    }
+
+    function renderAppointments() {
+      const list = getAppointments();
+
+      const buildCardHtml = (item, allowConfirm) => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-4 text-xs space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-extrabold text-white text-sm">${escapeHtml(item.name)} <span class="text-teal-400 font-semibold">(${item.studentClass})</span></span>
+            <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
+              item.status === 'Dikonfirmasi'
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+            }">${item.status}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-300">
+            <p><i class="fa-solid fa-user-check text-sky-400 mr-1"></i> ${item.counselorType}</p>
+            <p><i class="fa-solid fa-tag text-teal-400 mr-1"></i> Topik: ${item.topic}</p>
+            <p><i class="fa-solid fa-calendar text-amber-400 mr-1"></i> ${item.date}</p>
+            <p><i class="fa-solid fa-clock text-rose-400 mr-1"></i> ${item.time}</p>
+          </div>
+          <p class="text-slate-400 italic">Catatan: "${escapeHtml(item.note)}"</p>
+          ${allowConfirm ? `
+            <div class="pt-2 flex gap-2">
+              <button onclick="confirmAppointmentStatus('${item.id}', 'Dikonfirmasi')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-xl transition">
+                <i class="fa-solid fa-check"></i> Konfirmasi Jadwal
+              </button>
+              <button onclick="confirmAppointmentStatus('${item.id}', 'Selesai Konseling')" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-1.5 rounded-xl transition">
+                Tandai Selesai
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const siswaEl = document.getElementById('siswaAppointmentsList');
+      const pikrEl = document.getElementById('pikrAppointmentsList');
+      const guruEl = document.getElementById('guruAppointmentsList');
+
+      if (siswaEl) {
+        siswaEl.innerHTML = list.length ? list.map(i => buildCardHtml(i, false)).join('') : '<p class="text-xs text-slate-400">Belum ada janji tatap muka.</p>';
+      }
+      if (pikrEl) {
+        pikrEl.innerHTML = list.length ? list.map(i => buildCardHtml(i, true)).join('') : '<p class="text-xs text-slate-400">Belum ada antrean janji temu.</p>';
+      }
+      if (guruEl) {
+        guruEl.innerHTML = list.length ? list.map(i => buildCardHtml(i, true)).join('') : '<p class="text-xs text-slate-400">Belum ada antrean janji temu.</p>';
+      }
+    }
+
+    // =========================================================================
+    // 8. SISTEM LOGIN 3 BAGIAN (SISWA / PENGURUS PIK-R / GURU BK)
+    // =========================================================================
+    function openLoginModal(defaultTab = 'siswa') {
+      const passwords = getPasswords();
+      document.getElementById('demoHintPikr').textContent = passwords.pikr;
+      document.getElementById('demoHintGuru').textContent = passwords.gurubk;
+
+      selectLoginTab(defaultTab);
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function selectLoginTab(role) {
+      // Reset semua tab button
+      const tabs = {
+        siswa: document.getElementById('tabLoginSiswa'),
+        pikr: document.getElementById('tabLoginPikr'),
+        gurubk: document.getElementById('tabLoginGuruBk')
+      };
+      Object.values(tabs).forEach(btn => {
+        btn.classList.remove('bg-white', 'text-teal-700', 'text-sky-700', 'text-amber-700', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+
+      // Sembunyikan semua form
+      document.getElementById('formLoginSiswa').classList.add('hidden');
+      document.getElementById('formLoginPikr').classList.add('hidden');
+      document.getElementById('formLoginGuruBk').classList.add('hidden');
+
+      if (role === 'siswa') {
+        tabs.siswa.classList.add('bg-white', 'text-teal-700', 'shadow-sm');
+        tabs.siswa.classList.remove('text-slate-600');
+        document.getElementById('formLoginSiswa').classList.remove('hidden');
+      } else if (role === 'pikr') {
+        tabs.pikr.classList.add('bg-white', 'text-sky-700', 'shadow-sm');
+        tabs.pikr.classList.remove('text-slate-600');
+        document.getElementById('formLoginPikr').classList.remove('hidden');
+      } else if (role === 'gurubk') {
+        tabs.gurubk.classList.add('bg-white', 'text-amber-700', 'shadow-sm');
+        tabs.gurubk.classList.remove('text-slate-600');
+        document.getElementById('formLoginGuruBk').classList.remove('hidden');
+      }
+    }
+
+    function handleLoginSubmit(event, role) {
+      event.preventDefault();
+      const passwords = getPasswords();
+
+      if (role === 'siswa') {
+        const name = document.getElementById('loginSiswaName').value.trim();
+        const studentClass = document.getElementById('loginSiswaClass').value;
+        setStoredData(STORAGE_KEYS.SESSION, { role: 'siswa', name, detail: studentClass });
+        document.getElementById('chatSenderAlias').value = `${name} (${studentClass})`;
+        document.getElementById('apptName').value = name;
+        closeLoginModal();
+        applyActiveSession();
+        showToast(`Selamat datang, ${name}! Ruang Siswa aktif.`);
+      } else if (role === 'pikr') {
+        const name = document.getElementById('loginPikrName').value.trim();
+        const pass = document.getElementById('loginPikrPass').value;
+        if (pass !== passwords.pikr) {
+          showToast('Kata sandi Pengurus PIK-R salah!', 'error');
+          return;
+        }
+        setStoredData(STORAGE_KEYS.SESSION, { role: 'pikr', name, detail: 'Konselor Sebaya PIK-R' });
+        closeLoginModal();
+        applyActiveSession();
+        showToast(`Berhasil masuk sebagai Pengurus PIK-R (${name}).`);
+      } else if (role === 'gurubk') {
+        const name = document.getElementById('loginGuruName').value.trim();
+        const pass = document.getElementById('loginGuruPass').value;
+        if (pass !== passwords.gurubk) {
+          showToast('Kata sandi Pendamping Guru BK salah!', 'error');
+          return;
+        }
+        setStoredData(STORAGE_KEYS.SESSION, { role: 'gurubk', name, detail: 'Pendamping Guru BK (Admin)' });
+        closeLoginModal();
+        applyActiveSession();
+        showToast(`Selamat datang, ${name}. Panel Edit Logo & WhatsApp aktif!`);
+      }
+    }
+
+    function applyActiveSession() {
+      const session = getStoredData(STORAGE_KEYS.SESSION, null);
+      const workspaceSection = document.getElementById('roleWorkspaceSection');
+      const loginBtn = document.getElementById('openLoginModalBtn');
+      const loggedBadge = document.getElementById('loggedInBadge');
+      const quickEditLogoBtn = document.getElementById('quickEditLogoBtn');
+
+      // Sembunyikan semua sub-workspace dulu
+      document.getElementById('workspaceSiswa').classList.add('hidden');
+      document.getElementById('workspacePikr').classList.add('hidden');
+      document.getElementById('workspaceGuruBk').classList.add('hidden');
+      quickEditLogoBtn.classList.add('hidden');
+      quickEditLogoBtn.classList.remove('flex');
+
+      if (!session) {
+        workspaceSection.classList.add('hidden');
+        loginBtn.classList.remove('hidden');
+        loggedBadge.classList.add('hidden');
+        loggedBadge.classList.remove('flex');
+        return;
+      }
+
+      // Tampilkan header badge login
+      loginBtn.classList.add('hidden');
+      loggedBadge.classList.remove('hidden');
+      loggedBadge.classList.add('flex');
+      document.getElementById('loggedInName').textContent = session.name;
+      document.getElementById('loggedInRoleText').textContent = session.detail;
+
+      // Tampilkan section workspace
+      workspaceSection.classList.remove('hidden');
+
+      if (session.role === 'siswa') {
+        document.getElementById('workspaceRoleBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> Portal Siswa SPENSARIC`;
+        document.getElementById('workspaceTitle').textContent = `Halo, ${session.name}!`;
+        document.getElementById('workspaceSubtitle').textContent = `Catat jurnal perasaanmu hari ini atau pantau jadwal konseling tatap mukamu di sekolah.`;
+        document.getElementById('workspaceSiswa').classList.remove('hidden');
+      } else if (session.role === 'pikr') {
+        document.getElementById('workspaceRoleBadge').innerHTML = `<i class="fa-solid fa-hands-holding-child"></i> Dashboard Pengurus PIK-R`;
+        document.getElementById('workspaceTitle').textContent = `Ruang Kerja Konselor Sebaya • ${session.name}`;
+        document.getElementById('workspaceSubtitle').textContent = `Balas curhatan siswa di Live Chat dan kelola antrean janji temu Pojok PIK-R.`;
+        document.getElementById('workspacePikr').classList.remove('hidden');
+      } else if (session.role === 'gurubk') {
+        document.getElementById('workspaceRoleBadge').innerHTML = `<i class="fa-solid fa-user-shield"></i> Dashboard Pendamping Guru BK`;
+        document.getElementById('workspaceTitle').textContent = `Panel Kontrol Guru BK • ${session.name}`;
+        document.getElementById('workspaceSubtitle').textContent = `Edit Logo Sekolah di pojok kiri atas, kelola nomor WhatsApp, serta pantau konseling siswa.`;
+        document.getElementById('workspaceGuruBk').classList.remove('hidden');
+
+        // Tampilkan tombol edit cepat di logo header
+        quickEditLogoBtn.classList.remove('hidden');
+        quickEditLogoBtn.classList.add('flex');
+
+        // Isi input password saat ini di tab security
+        const pw = getPasswords();
+        document.getElementById('passPikrInput').value = pw.pikr;
+        document.getElementById('passGuruInput').value = pw.gurubk;
+      }
+
+      renderAppointments();
+      renderAllChats();
+      renderTeamAndWaMenu();
+    }
+
+    function logoutRole() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      applyActiveSession();
+      showToast('Anda telah keluar dari akun peran.', 'info');
+    }
+
+    function scrollToWorkspace() {
+      document.getElementById('roleWorkspaceSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tab Navigasi di dalam Dashboard Guru BK
+    function switchGuruTab(tabId) {
+      ['tabLogoWa', 'tabMonitoring', 'tabSecurity'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.guru-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950');
+        btn.classList.add('bg-slate-700', 'text-white');
+      });
+
+      const activeBtnMap = {
+        tabLogoWa: 'btnTabLogoWa',
+        tabMonitoring: 'btnTabMonitoring',
+        tabSecurity: 'btnTabSecurity'
+      };
+      const activeBtn = document.getElementById(activeBtnMap[tabId]);
+      activeBtn.classList.remove('bg-slate-700', 'text-white');
+      activeBtn.classList.add('bg-amber-500', 'text-slate-950');
+    }
+
+    function updatePasswords(event) {
+      event.preventDefault();
+      const newPikr = document.getElementById('passPikrInput').value.trim();
+      const newGuru = document.getElementById('passGuruInput').value.trim();
+      setStoredData(STORAGE_KEYS.PASSWORDS, { pikr: newPikr, gurubk: newGuru });
+      showToast('Kata sandi login Pengurus PIK-R dan Guru BK berhasil diperbarui!');
+    }
+
+    // Mood Tracker Siswa
+    function saveStudentMood(moodLabel, emoji) {
+      const box = document.getElementById('moodFeedbackBox');
+      const messages = {
+        'Senang & Semangat': `${emoji} Wah, ikut senang mendengarnya! Terus sebarkan energi positifmu di SMPN 1 Lubuk Linggau ya!`,
+        'Tenang / Biasa Saja': `${emoji} Hari yang tenang adalah waktu yang pas untuk fokus belajar dan menikmati momen bersama teman.`,
+        'Cemas / Bingung': `${emoji} Tarik napas perlahan... Kalau ada hal yang membuatmu cemas, yuk ceritakan di Live Chat Sahabat Sebaya.`,
+        'Sedih / Lelah': `${emoji} Peluk hangat dari sahabat SPENSARIC. Tidak apa-apa merasa lelah, kamu boleh istirahat dan bercerita kepada kami.`
+      };
+      box.innerHTML = `<p class="font-semibold text-teal-300">${moodLabel}</p><p class="mt-1 text-slate-200">${messages[moodLabel]}</p>`;
+      showToast('Jurnal perasaan hari ini tersimpan!');
+    }
+
+    // Toggle Menu Mobile
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set default tanggal minimal hari ini pada form janji temu
+      const dateInput = document.getElementById('apptDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+      }
+
+      applySchoolLogo();
+      renderTopics();
+      renderTeamAndWaMenu();
+      renderAllChats();
+      renderAppointments();
+      applyActiveSession();
+    });
+  </script>
+</body>
+</html>
+```
